@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Hasini 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #ffe4ee,
+        #fbd5e5,
+        #fff0f5
+    );
+    font-family: 'Poppins', sans-serif;
+    color: #80465b;
+    overflow-x: hidden;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ef9bb8;
+    animation: floatUp 8s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CONTAINER */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.screen {
+    width: 100%;
+    max-width: 1100px;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADINGS */
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #c75b82;
+}
+
+.question-title {
+    font-size: clamp(40px, 8vw, 65px);
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #a75c78;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.question-text {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    min-height: 110px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition:
+        transform 0.4s ease,
+        opacity 0.5s ease;
+}
+
+#yesBtn {
+    background: #e77fa5;
+    color: white;
+    box-shadow: 0 5px 18px #e77fa555;
+    z-index: 2;
+}
+
+#noBtn {
+    background: #f5d4df;
+    color: #a75c78;
+    z-index: 3;
+}
+
+/* RESPONSE */
+
+#response {
+    font-family: 'Dancing Script', cursive;
+    font-size: 27px;
+    color: #c75b82;
+    margin-top: 25px;
+    line-height: 1.5;
+}
+
+/* GIF */
+
+#yesImage {
+    display: none;
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+#yesImage img {
+    width: 230px;
+    max-width: 90%;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #c7779350;
+}
+
+.gif-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 27px;
+    color: #c75b82;
+    margin-top: 15px;
+}
+
+/* CONTINUE BUTTON */
+
+.continue-btn {
+    display: none;
+    background: #d96e96;
+    color: white;
+    margin-top: 30px;
+    box-shadow: 0 6px 20px #d96e9655;
+}
+
+.continue-btn:hover {
+    transform: scale(1.05);
+    background: #c95783;
+}
+
+/* LETTER SCREEN */
+
+#letterScreen {
+    display: none;
+}
+
+.letter-title {
+    font-size: clamp(38px, 7vw, 55px);
+    margin-bottom: 25px;
+}
+
+/* LETTER AND PHOTO LAYOUT */
+
+.letter-layout {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* LETTER LEFT SIDE */
+
+.letter {
+    flex: 1.4;
+    min-width: 0;
+    background: #fffaf7;
+    border: 1px solid #f2d5dc;
+    border-radius: 14px;
+    padding: 35px;
+    text-align: left;
+    box-shadow: 0 15px 45px #c7779340;
+}
+
+.message {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    line-height: 2;
+    color: #76505c;
+}
+
+.message h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.message p {
+    margin-bottom: 13px;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    color: #c75b82;
+    font-size: 29px;
+    margin-top: 20px;
+}
+
+/* PHOTO RIGHT SIDE */
+
+.photo-container {
+    flex: 1;
+    min-width: 0;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-container img {
+    width: 100%;
+    height: 100%;
+    max-height: 600px;
+    min-height: 420px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px #c7779350;
+}
+
+.photo-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 27px;
+    color: #c75b82;
+    margin-top: 15px;
+}
+
+/* BOTTOM MESSAGE */
+
+.bottom-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: #c75b82;
+    margin-top: 30px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 650px) {
+
+    .letter-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .letter {
+        width: 100%;
+        padding: 23px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+    .message h2 {
+        font-size: 32px;
+    }
+
+    .photo-container {
+        width: 85%;
+        max-width: 320px;
+    }
+
+    .photo-container img {
+        height: 350px;
+        min-height: 350px;
+    }
+
+    .question-text {
+        font-size: 31px;
+    }
+
+    .bottom-message {
+        font-size: 28px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- FIRST SCREEN -->
+
+<section class="screen" id="questionScreen">
+
+    <h1 class="question-title">
+        Hey Hasini... 🥺💗
+    </h1>
+
+    <p class="subtitle">
+        Before you open my letter, I have one question...
+    </p>
+
+    <h2 class="question-text">
+        Are you angry with me? 👉👈
+    </h2>
+
+    <div class="buttons">
+
+        <button id="yesBtn" onclick="clickYes()">
+            YES 😭
+        </button>
+
+        <button id="noBtn" onclick="clickNo()">
+            NO 💗
+        </button>
+
+    </div>
+
+    <div id="response"></div>
+
+    <!-- IMAGE AFTER NO IS CLICKED -->
+
+    <div id="yesImage">
+
+        <img src="image.png" alt="Baby reaction">
+
+        <p class="gif-caption">
+            Awww, I knew it 😭💕
+        </p>
+
+    </div>
+
+    <!-- CONTINUE BUTTON -->
+
+    <button
+        class="continue-btn"
+        id="continueBtn"
+        onclick="showLetter()">
+
+        Continue to my letter 💌
+
+    </button>
+
+</section>
+
+
+<!-- SECOND SCREEN: APOLOGY LETTER -->
+
+<section class="screen" id="letterScreen">
+
+    <h1 class="letter-title">
+        A Little Letter From My Heart 💌
+    </h1>
+
+    <div class="letter-layout">
+
+        <!-- LEFT SIDE: LETTER -->
+
+        <div class="letter">
+
+            <div class="message">
+
+                <h2>Dear Ungrateful Potato, ❤️</h2>
+
+                <p>
+                    I don't know exactly how to put everything
+                    into words, but I really want you to know
+                    how sorry I am.
+                </p>
+
+                <p>
+                    When you were saying sorry and I was trying
+                    to talk to you, things became emotional,
+                    and you started crying. Seeing you cry
+                    honestly made me feel terrible.
+                    I never wanted to make you feel that way.
+                </p>
+
+                <p>
+                    I'm sorry if my words, my reactions,
+                    or anything I did hurt you. Maybe I could
+                    have handled that moment differently.
+                    You didn't deserve to feel so upset.
+                </p>
+
+                <p>
+                    Your feelings matter to me. I never want
+                    you to think that you have to cry or feel
+                    bad just to make me understand something.
+                </p>
+
+                <p>
+                    I can't change that moment, but I can
+                    learn from it and be more careful
+                    with your feelings.
+                </p>
+
+                <p>
+                    Thank you for being you, Hasini.
+                    I'm genuinely sorry. Please don't ever
+                    doubt that you are special to me.
+                </p>
+
+                <div class="signature">
+                    With lot's of love ❤️
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: YOUR PHOTO -->
+
+        <div class="photo-container">
+
+            <img
+                src="image1.png"
+                alt="A special memory">
+
+            <p class="photo-caption">
+                💗
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="bottom-message">
+        You deserve happiness, always. 🌷
+    </div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* YES BUTTON: SHRINK */
+
+let yesCount = 0;
+
+function clickYes() {
+
+    yesCount++;
+
+    const yes =
+        document.getElementById("yesBtn");
+
+    const no =
+        document.getElementById("noBtn");
+
+    const response =
+        document.getElementById("response");
+
+    // YES slowly shrinks
+
+    let scale = Math.max(
+        0,
+        1 - yesCount * 0.20
+    );
+
+    yes.style.transform =
+        `scale(${scale})`;
+
+    yes.style.opacity = scale;
+
+    // NO grows bigger
+
+    let noScale =
+        1 + yesCount * 0.25;
+
+    no.style.transform =
+        `scale(${noScale})`;
+
+    response.innerHTML =
+        "Hehe, wrong answer! 🥺💕";
+
+    // YES disappears after 5 clicks
+
+    if (yesCount >= 5) {
+
+        yes.style.display = "none";
+
+        response.innerHTML =
+            "Come on Hasini, you know the answer is NO! 😭💗";
+
+    }
+
+}
+
+
+/* NO BUTTON: HAPPY RESPONSE */
+
+function clickNo() {
+
+    const response =
+        document.getElementById("response");
+
+    response.innerHTML =
+        "YAYYYY! 🥹💗 I hope we're okay. Sending you the biggest hug! 🫂";
+
+    document.getElementById("yesImage").style.display =
+        "block";
+
+    document.getElementById("continueBtn").style.display =
+        "inline-block";
+
+}
+
+
+/* CONTINUE TO LETTER */
+
+function showLetter() {
+
+    document.getElementById("questionScreen").style.display =
+        "none";
+
+    document.getElementById("letterScreen").style.display =
+        "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+    const heart =
+        document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+        Math.random() > 0.5 ? "♥" : "♡";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (Math.random() * 20 + 12) + "px";
+
+    heart.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
